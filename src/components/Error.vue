@@ -7,7 +7,7 @@
 
 <script>
 export default {
-    
+    name: "RecipeError"
 }
 </script>
 

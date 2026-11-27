@@ -1,17 +1,27 @@
 <template>
     <div>
-        <b-table :items="recipes">
-            <template v-slot:cell(name)="recipe">
-                <router-link :to="`/api/recipe/${recipe.index}`">
-                    {{ recipe.value }}
-                </router-link>
-            </template>
-            <template v-slot:cell(ingredient)="row">
-                <ul v-for="(id, name) in row.item" :key="id">
-                    <li>{{ name }}</li>
-                </ul>
-            </template>
-        </b-table>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Ingredients</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="(recipe, index) in recipes" :key="recipe.id || index">
+                    <td>
+                        <router-link :to="`/api/recipe/${encodeURIComponent(recipe.id || index)}`">
+                            {{ recipe.name }}
+                        </router-link>
+                    </td>
+                    <td>
+                        <ul v-for="(id, name) in recipe" :key="id">
+                            <li v-if="name !== 'name' && name !== 'id'">{{ name }}: {{ id }}</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 </template>
 <script>

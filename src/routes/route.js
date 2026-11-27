@@ -1,9 +1,5 @@
-import Vue from "vue";
-import VueRouter from "vue-router";
-
-import ListRecipes from '@/components/ListRecipes'
-
-Vue.use(VueRouter);
+import { createRouter, createWebHistory } from "vue-router";
+import ListRecipes from "../components/ListRecipes.vue";
 
 const routes = [
     {
@@ -33,10 +29,9 @@ const routes = [
     }
   ]
 
-const router = new VueRouter({
-    mode: 'history',
-    base: process.env.BASE_URL,
-    routes
-  })
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes
+});
 
 export default router;

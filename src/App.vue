@@ -1,23 +1,23 @@
 <template>
   <div id="app">
-    <b-container>
-      <Header />
+    <div class="container">
+      <RecipeHeader />
       <AddRecipe />
       <ListRecipes />
       <router-view/>
-    </b-container>
+    </div>
     
   </div>
 </template>
 
 <script>
-  import Header from '@/components/layout/Header';
-    import AddRecipe from '@/components/AddRecipe.vue'
-    import ListRecipes from "@/components/ListRecipes.vue";
+  import RecipeHeader from './components/layout/Header.vue';
+    import AddRecipe from './components/AddRecipe.vue'
+    import ListRecipes from "./components/ListRecipes.vue";
   
   export default {
     components: {
-      Header,
+      RecipeHeader,
       AddRecipe,
       ListRecipes
     }

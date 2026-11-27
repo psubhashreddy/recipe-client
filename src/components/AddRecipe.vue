@@ -1,42 +1,47 @@
 <template>
     <div>
-    <b-form @submit="onSubmit" @reset="onReset" v-if="show">
-      <b-form-group
-        id="input-name"
-        label="Recipe Name:"
-        label-for="input-name"
-        description="Recipe Name here."
-      >
-        <b-form-input
+    <form @submit.prevent="onSubmit" @reset="onReset" v-if="show">
+      <div class="mb-3">
+        <label class="form-label" for="input-name">Recipe Name:</label>
+        <input
+          class="form-control"
           id="input-name"
           v-model="form.name"
           type="text"
           required
           placeholder="Enter Recipe Name"
-        ></b-form-input>
-      </b-form-group>
+        >
+      </div>
 
-      <b-form-group id="input-description" label="Recipe Description:" label-for="input-description">
-        <b-form-input
+      <div class="mb-3">
+        <label class="form-label" for="input-description">Recipe Description:</label>
+        <input
+          class="form-control"
           id="input-description"
           v-model="form.description"
           required
           placeholder="Enter Recipe Description"
-        ></b-form-input>
-      </b-form-group>
+        >
+      </div>
 
-      <b-form-group id="input-foodtype" label="Food Type:" label-for="input-foodtype">
-        <b-form-select
+      <div class="mb-3">
+        <label class="form-label" for="input-foodtype">Food Type:</label>
+        <select
+          class="form-select"
           id="input-foodtype"
           v-model="form.foodtype"
-          :options="foodtypes"
           required
-        ></b-form-select>
-      </b-form-group>
+        >
+          <option value="" disabled>Select a food type</option>
+          <option v-for="foodtype in foodtypes" :key="foodtype" :value="foodtype">
+            {{ foodtype }}
+          </option>
+        </select>
+      </div>
 
-      <b-button type="submit" variant="primary">Add Recipe</b-button>
-      <b-button type="reset" variant="danger">Reset</b-button>
-    </b-form>
+      <button type="submit" class="btn btn-primary me-2">Add Recipe</button>
+      <button type="reset" class="btn btn-danger">Reset</button>
+    </form>
   </div>
 </template>
 
